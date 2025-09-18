@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PixFix - AI Photo Editor
+
+PixFix is a modern web application that uses AI to enhance your photos. Upload a photo and let AI fix your pose, lighting, and more using Google's Gemini AI.
+
+## Features
+
+- **Multiple Upload Methods**: Drag & drop, file picker, or paste with Cmd+V
+- **Quick Templates**: Pre-defined pose, lighting, and accessory options
+- **Custom Instructions**: Write your own editing prompts
+- **Real-time Processing**: See your edited photo instantly
+- **Download Results**: Save your enhanced photos
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ 
+- pnpm (or npm/yarn)
+- Google API key with Gemini access
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd pixfix
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+pnpm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables:
+Create a `.env.local` file in the root directory:
+```bash
+GEMINI_API_KEY=your_GEMINI_API_KEY_here
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Run the development server:
+```bash
+pnpm dev
+```
 
-## Learn More
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+## Usage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Upload a Photo**: Drag and drop an image, click to browse, or paste with Cmd+V
+2. **Choose Templates**: Select from pose, lighting, and accessory templates
+3. **Add Custom Instructions**: Write specific editing instructions
+4. **Fix Your Photo**: Click "Fix My Photo" to process with AI
+5. **Download**: Save your enhanced photo
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API Setup
 
-## Deploy on Vercel
+To use the Gemini AI features, you'll need to:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Get a Google API key from [Google AI Studio](https://aistudio.google.com/)
+2. Enable the Gemini API
+3. Add your API key to the `.env.local` file
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tech Stack
+
+- **Next.js 15** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **Google Gemini AI** - Image processing
+- **Lucide React** - Icons
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
