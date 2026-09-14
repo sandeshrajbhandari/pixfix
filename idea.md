@@ -6,3 +6,6 @@ photoFix app
 - show the fixed photo to the user so that they can upload to social media or else.
 
 - user problem: i have some photos where my pose is bad or too much shadow on my face, or i've closed my eyes, i can't retake that picture in that location, i want to fix this and upload to instagram/facebook. I need an app to do that, other services don't have a few click solution to do that.
+
+## todo ideas
+- use 

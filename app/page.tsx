@@ -213,6 +213,34 @@ export default function PixFix() {
     }
   };
 
+  const handleGenerateDT = async () => {
+    if (!originalImage) return;
+
+    setIsProcessing(true);
+    try {
+      const base64Data = originalImage.split(",")[1];
+      const prompt = generatePrompt();
+
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ imageData: base64Data, prompt }),
+      });
+
+      const result = await response.json();
+      if (result.success && result.imageData) {
+        const responseMimeType = result.mimeType || "image/png";
+        setEditedImage(`data:${responseMimeType};base64,${result.imageData}`);
+      } else {
+        console.error("Failed to generate via DT backend:", result.error);
+      }
+    } catch (error) {
+      console.error("Error generating via DT backend:", error);
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
   const downloadImage = () => {
     if (editedImage) {
       const link = document.createElement("a");
@@ -437,6 +465,24 @@ export default function PixFix() {
                 <>
                   <Wand2 className="w-5 h-5 mr-2" />
                   Fix My Photo
+                </>
+              )}
+            </button>
+
+            <button
+              onClick={handleGenerateDT}
+              disabled={!originalImage || isProcessing}
+              className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+            >
+              {isProcessing ? (
+                <>
+                  <Wand2 className="w-5 h-5 mr-2 animate-spin" />
+                  Generating...
+                </>
+              ) : (
+                <>
+                  <Wand2 className="w-5 h-5 mr-2" />
+                  Generate (DT)
                 </>
               )}
             </button>
